@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片占位符生成器</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #0066cc;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .instructions {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f0f8ff;
+            border-left: 4px solid #0066cc;
+        }
+        .placeholder-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .placeholder-item {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        .placeholder-image {
+            width: 100%;
+            height: 150px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        .download-btn {
+            display: inline-block;
+            padding: 5px 10px;
+            background-color: #0066cc;
+            color: white;
+            text-decoration: none;
+            border-radius: 3px;
+        }
+        .download-btn:hover {
+            background-color: #004e9e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>珠海科技学院网站图片占位符</h1>
+        
+        <div class="instructions">
+            <p>这个页面生成了网站所需的占位图片。在实际部署网站时，请将这些占位图片替换为学校的真实图片。</p>
+            <p>右键点击图片并选择"图片另存为..."来保存这些图片到 src/assets/images/ 目录。</p>
+        </div>
+        
+        <div class="placeholder-list">
+            <div class="placeholder-item">
+                <div class="placeholder-image" style="background-color: #0066cc;">
+                    LOGO
+                </div>
+                <p>logo.png</p>
+                <p>尺寸: 200x60px</p>
+                <a href="#" class="download-btn" onclick="generateImage('logo', 200, 60, '#0066cc', '#ffffff')">生成图片</a>
+            </div>
+            
+            <div class="placeholder-item">
+                <div class="placeholder-image" style="background-color: #004e9e;">
+                    LOGO (白色)
+                </div>
+                <p>logo-white.png</p>
+                <p>尺寸: 200x60px</p>
+                <a href="#" class="download-btn" onclick="generateImage('logo-white', 200, 60, '#004e9e', '#ffffff')">生成图片</a>
+            </div>
+            
+            <div class="placeholder-item">
+                <div class="placeholder-image" style="background-color: #3498db;">
+                    轮播图 1
+                </div>
+                <p>banner1.jpg</p>
+                <p>尺寸: 1200x500px</p>
+                <a href="#" class="download-btn" onclick="generateImage('banner1', 1200, 500, '#3498db', '#ffffff')">生成图片</a>
+            </div>
+            
+            <div class="placeholder-item">
+                <div class="placeholder-image" style="background-color: #2ecc71;">
+                    轮播图 2
+                </div>
+                <p>banner2.jpg</p>
+                <p>尺寸: 1200x500px</p>
+                <a href="#" class="download-btn" onclick="generateImage('banner2', 1200, 500, '#2ecc71', '#ffffff')">生成图片</a>
+            </div>
+            
+            <div class="placeholder-item">
+                <div class="placeholder-image" style="background-color: #9b59b6;">
+                    轮播图 3
+                </div>
+                <p>banner3.jpg</p>
+                <p>尺寸: 1200x500px</p>
+                <a href="#" class="download-btn" onclick="generateImage('banner3', 1200, 500, '#9b59b6', '#ffffff')">生成图片</a>
+            </div>
+            
+            <div class="placeholder-item">
+                <div class="placeholder-image" style="background-color: #e74c3c;">
+                    特色新闻
+                </div>
+                <p>news-featured.jpg</p>
+                <p>尺寸: 600x400px</p>
+                <a href="#" class="download-btn" onclick="generateImage('news-featured', 600, 400, '#e74c3c', '#ffffff')">生成图片</a>
+            </div>
+            
+            <div class="placeholder-item">
+                <div class="placeholder-image" style="background-color: #f1c40f;">
+                    校园风光 1
+                </div>
+                <p>campus1.jpg</p>
+                <p>尺寸: 400x300px</p>
+                <a href="#" class="download-btn" onclick="generateImage('campus1', 400, 300, '#f1c40f', '#ffffff')">生成图片</a>
+            </div>
+            
+            <div class="placeholder-item">
+                <div class="placeholder-image" style="background-color: #16a085;">
+                    校园风光 2
+                </div>
+                <p>campus2.jpg</p>
+                <p>尺寸: 400x300px</p>
+                <a href="#" class="download-btn" onclick="generateImage('campus2', 400, 300, '#16a085', '#ffffff')">生成图片</a>
+            </div>
+            
+            <div class="placeholder-item">
+                <div class="placeholder-image" style="background-color: #d35400;">
+                    校园风光 3
+                </div>
+                <p>campus3.jpg</p>
+                <p>尺寸: 400x300px</p>
+                <a href="#" class="download-btn" onclick="generateImage('campus3', 400, 300, '#d35400', '#ffffff')">生成图片</a>
+            </div>
+            
+            <div class="placeholder-item">
+                <div class="placeholder-image" style="background-color: #8e44ad;">
+                    校园风光 4
+                </div>
+                <p>campus4.jpg</p>
+                <p>尺寸: 400x300px</p>
+                <a href="#" class="download-btn" onclick="generateImage('campus4', 400, 300, '#8e44ad', '#ffffff')">生成图片</a>
+            </div>
+            
+            <div class="placeholder-item">
+                <div class="placeholder-image" style="background-color: #2c3e50;">
+                    二维码
+                </div>
+                <p>qrcode.png</p>
+                <p>尺寸: 200x200px</p>
+                <a href="#" class="download-btn" onclick="generateImage('qrcode', 200, 200, '#2c3e50', '#ffffff')">生成图片</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function generateImage(name, width, height, bgColor, textColor) {
+            // 创建一个canvas元素
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            
+            // 获取绘图上下文
+            const ctx = canvas.getContext('2d');
+            
+            // 填充背景色
+            ctx.fillStyle = bgColor;
+            ctx.fillRect(0, 0, width, height);
+            
+            // 添加文字
+            ctx.fillStyle = textColor;
+            ctx.font = `bold ${Math.min(width, height) / 10}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(name, width / 2, height / 2);
+            
+            // 将canvas转换为图片URL
+            const dataUrl = canvas.toDataURL('image/png');
+            
+            // 创建一个下载链接
+            const link = document.createElement('a');
+            link.href = dataUrl;
+            link.download = `${name}.png`;
+            
+            // 模拟点击下载
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>

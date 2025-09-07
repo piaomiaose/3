@@ -1,0 +1,273 @@
+/* 响应式样式 */
+
+/* 大型设备 (大型桌面, 1200px 及以上) */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+}
+
+/* 中型设备 (桌面, 992px 及以上) */
+@media (max-width: 1199px) {
+    .container {
+        max-width: 960px;
+    }
+    
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .quick-links-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .slider-container {
+        height: 450px;
+    }
+    
+    .slide-content h2 {
+        font-size: 28px;
+    }
+    
+    .slide-content p {
+        font-size: 16px;
+    }
+}
+
+/* 小型设备 (平板, 768px 及以上) */
+@media (max-width: 991px) {
+    .container {
+        max-width: 720px;
+    }
+    
+    .main-header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .logo {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+    
+    .school-name {
+        margin-bottom: 15px;
+    }
+    
+    .search-box {
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    
+    .nav-list {
+        flex-wrap: wrap;
+    }
+    
+    .nav-list li {
+        flex: 0 0 25%;
+    }
+    
+    .news-container {
+        flex-direction: column;
+    }
+    
+    .news-featured, .news-list {
+        flex: 0 0 100%;
+    }
+    
+    .campus-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .slider-container {
+        height: 400px;
+    }
+}
+
+/* 超小型设备 (手机, 576px 及以上) */
+@media (max-width: 767px) {
+    .container {
+        max-width: 540px;
+    }
+    
+    .top-bar .container {
+        flex-direction: column;
+    }
+    
+    .language-switch {
+        margin-bottom: 10px;
+    }
+    
+    .nav-list li {
+        flex: 0 0 50%;
+    }
+    
+    .notice-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .quick-links-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .slider-container {
+        height: 350px;
+    }
+    
+    .slide-content {
+        bottom: 60px;
+        width: 90%;
+    }
+    
+    .slide-content h2 {
+        font-size: 24px;
+    }
+    
+    .slide-content p {
+        font-size: 14px;
+    }
+}
+
+/* 极小型设备 (小型手机, 小于 576px) */
+@media (max-width: 575px) {
+    .nav-list li {
+        flex: 0 0 100%;
+    }
+    
+    .campus-gallery {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-top {
+        grid-template-columns: 1fr;
+    }
+    
+    .quick-links-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .slider-container {
+        height: 300px;
+    }
+    
+    .slide-content {
+        bottom: 40px;
+        padding: 15px;
+    }
+    
+    .slide-content h2 {
+        font-size: 20px;
+        margin-bottom: 5px;
+    }
+    
+    .slide-content p {
+        font-size: 12px;
+    }
+    
+    .prev-btn, .next-btn {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .dot {
+        width: 8px;
+        height: 8px;
+    }
+}
+
+/* 移动导航菜单 */
+.mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+@media (max-width: 991px) {
+    .mobile-menu-toggle {
+        display: block;
+        position: absolute;
+        top: 20px;
+        right: 15px;
+    }
+    
+    .main-nav {
+        position: relative;
+    }
+    
+    .nav-list {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--primary-color);
+        z-index: 100;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .nav-list.active {
+        display: flex;
+    }
+    
+    .nav-list li {
+        flex: 0 0 100%;
+        text-align: left;
+    }
+    
+    .nav-list li a {
+        padding: 12px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* 打印样式 */
+@media print {
+    .header, .banner, .footer, .quick-links-section {
+        display: none;
+    }
+    
+    body {
+        font-size: 12pt;
+        line-height: 1.5;
+        color: #000;
+        background: #fff;
+    }
+    
+    .container {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    a {
+        text-decoration: underline;
+        color: #000;
+    }
+    
+    .news-section, .notice-section, .features-section {
+        page-break-inside: avoid;
+        margin-bottom: 20pt;
+    }
+    
+    .section-header h2 {
+        font-size: 16pt;
+    }
+    
+    .more-link {
+        display: none;
+    }
+}

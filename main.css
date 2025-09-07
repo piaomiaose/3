@@ -1,0 +1,773 @@
+/* 全局样式 */
+:root {
+    --primary-color: #0066cc;
+    --secondary-color: #004e9e;
+    --accent-color: #ff9900;
+    --text-color: #333333;
+    --light-text: #ffffff;
+    --light-bg: #f5f5f5;
+    --border-color: #e0e0e0;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Microsoft YaHei", "Hiragino Sans GB", "WenQuanYi Micro Hei", sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--light-bg);
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--secondary-color);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 顶部导航栏 */
+.header {
+    background-color: #fff;
+    box-shadow: var(--shadow);
+    position: relative;
+    z-index: 100;
+}
+
+.top-bar {
+    background-color: var(--secondary-color);
+    color: var(--light-text);
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.top-bar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.language-switch a {
+    color: var(--light-text);
+    margin-right: 15px;
+    opacity: 0.8;
+}
+
+.language-switch a.active,
+.language-switch a:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.quick-links a {
+    color: var(--light-text);
+    margin-left: 15px;
+    opacity: 0.8;
+}
+
+.quick-links a:hover {
+    opacity: 1;
+}
+
+.main-header {
+    padding: 20px 0;
+}
+
+.main-header .container {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    margin-right: 20px;
+}
+
+.logo img {
+    height: 60px;
+    width: auto;
+}
+
+.school-name {
+    flex-grow: 1;
+}
+
+.school-name h1 {
+    font-size: 28px;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.school-name h2 {
+    font-size: 16px;
+    color: var(--text-color);
+    font-weight: normal;
+}
+
+.search-box {
+    position: relative;
+    width: 250px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 40px 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 14px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.search-box input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(0, 102, 204, 0.3);
+}
+
+.search-box button {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+.main-nav {
+    background-color: var(--primary-color);
+}
+
+.nav-list {
+    display: flex;
+    justify-content: space-between;
+}
+
+.nav-list li {
+    position: relative;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.nav-list li a {
+    display: block;
+    color: var(--light-text);
+    padding: 15px 10px;
+    font-size: 16px;
+    transition: var(--transition);
+}
+
+.nav-list li a:hover {
+    background-color: var(--secondary-color);
+}
+
+/* 轮播图 */
+.banner {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.slider-container {
+    position: relative;
+    overflow: hidden;
+    height: 500px;
+}
+
+.slider {
+    position: relative;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slide-content {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: var(--light-text);
+    width: 80%;
+    max-width: 800px;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+}
+
+.slide-content h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.slide-content p {
+    font-size: 18px;
+}
+
+.slider-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.prev-btn,
+.next-btn {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: var(--light-text);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    margin: 0 10px;
+    transition: var(--transition);
+}
+
+.prev-btn:hover,
+.next-btn:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    margin: 0 5px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.dot.active {
+    background-color: var(--light-text);
+}
+
+/* 通用部分标题样式 */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+
+.section-header h2 {
+    font-size: 24px;
+    color: var(--primary-color);
+    position: relative;
+    padding-left: 15px;
+}
+
+.section-header h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 20px;
+    background-color: var(--primary-color);
+}
+
+.more-link {
+    font-size: 14px;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+}
+
+.more-link i {
+    margin-left: 5px;
+    transition: var(--transition);
+}
+
+.more-link:hover i {
+    transform: translateX(3px);
+}
+
+/* 新闻中心 */
+.news-section {
+    padding: 30px 0;
+    background-color: #fff;
+    margin-bottom: 30px;
+}
+
+.news-container {
+    display: flex;
+    gap: 30px;
+}
+
+.news-featured {
+    flex: 0 0 50%;
+}
+
+.news-list {
+    flex: 0 0 45%;
+}
+
+.news-card {
+    margin-bottom: 20px;
+    transition: var(--transition);
+}
+
+.news-card.featured {
+    position: relative;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.news-card.featured .news-image {
+    height: 300px;
+    overflow: hidden;
+}
+
+.news-card.featured .news-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.news-card.featured:hover .news-image img {
+    transform: scale(1.05);
+}
+
+.news-card.featured .news-content {
+    padding: 20px;
+    background-color: #fff;
+}
+
+.news-date {
+    display: block;
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.news-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    transition: var(--transition);
+}
+
+.news-card.featured h3 {
+    font-size: 20px;
+}
+
+.news-card p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.read-more {
+    font-size: 14px;
+    color: var(--primary-color);
+    display: inline-flex;
+    align-items: center;
+}
+
+.read-more i {
+    margin-left: 5px;
+    transition: var(--transition);
+}
+
+.read-more:hover i {
+    transform: translateX(3px);
+}
+
+.news-list .news-card {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.news-list .news-card:last-child {
+    border-bottom: none;
+}
+
+.news-list .news-card h3 {
+    margin-bottom: 5px;
+}
+
+.news-card:hover h3 {
+    color: var(--primary-color);
+}
+
+/* 通知公告 */
+.notice-section {
+    padding: 30px 0;
+    background-color: #fff;
+    margin-bottom: 30px;
+}
+
+.notice-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.notice-card {
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    transition: var(--transition);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.notice-card:hover {
+    box-shadow: var(--shadow);
+    border-color: var(--primary-color);
+}
+
+.notice-tag {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 3px 10px;
+    font-size: 12px;
+    border-radius: 3px;
+    background-color: #e0e0e0;
+    color: #666;
+}
+
+.notice-tag.important {
+    background-color: #ff6b6b;
+    color: #fff;
+}
+
+.notice-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    padding-right: 70px;
+}
+
+.notice-date {
+    font-size: 14px;
+    color: #777;
+    margin-top: auto;
+}
+
+/* 学院特色 */
+.features-section {
+    padding: 30px 0;
+    background-color: #fff;
+    margin-bottom: 30px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 5px;
+    transition: var(--transition);
+    border: 1px solid var(--border-color);
+}
+
+.feature-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+}
+
+.feature-icon {
+    font-size: 40px;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.feature-card p {
+    font-size: 14px;
+    color: #666;
+}
+
+/* 校园风光 */
+.campus-section {
+    padding: 30px 0;
+    background-color: #fff;
+    margin-bottom: 30px;
+}
+
+.campus-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 5px;
+    overflow: hidden;
+    height: 200px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: var(--light-text);
+    text-align: center;
+    font-size: 14px;
+}
+
+/* 快速链接 */
+.quick-links-section {
+    padding: 30px 0;
+    background-color: var(--light-bg);
+    margin-bottom: 30px;
+}
+
+.quick-links-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+}
+
+.quick-link-card {
+    background-color: #fff;
+    padding: 20px;
+    text-align: center;
+    border-radius: 5px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.quick-link-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.quick-link-card i {
+    font-size: 30px;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.quick-link-card h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.link-btn {
+    display: inline-block;
+    padding: 5px 15px;
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    border-radius: 3px;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.link-btn:hover {
+    background-color: var(--secondary-color);
+    color: var(--light-text);
+}
+
+/* 页脚 */
+.footer {
+    background-color: var(--secondary-color);
+    color: var(--light-text);
+    padding-top: 50px;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+}
+
+.footer-logo img {
+    height: 60px;
+    margin-right: 15px;
+}
+
+.footer-logo .school-name h2 {
+    font-size: 20px;
+    color: var(--light-text);
+    margin-bottom: 5px;
+}
+
+.footer-logo .school-name h3 {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: normal;
+}
+
+.footer h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 50px;
+    height: 2px;
+    background-color: var(--accent-color);
+}
+
+.footer-contact p {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.footer-contact p i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+.footer-links ul li {
+    margin-bottom: 10px;
+}
+
+.footer-links ul li a {
+    color: rgba(255, 255, 255, 0.8);
+    transition: var(--transition);
+}
+
+.footer-links ul li a:hover {
+    color: var(--light-text);
+    padding-left: 5px;
+}
+
+.social-icons {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    margin-right: 10px;
+    color: var(--light-text);
+    transition: var(--transition);
+}
+
+.social-icons a:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-3px);
+}
+
+.qrcode {
+    text-align: center;
+}
+
+.qrcode img {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 10px;
+}
+
+.qrcode p {
+    font-size: 14px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+.footer-bottom p {
+    margin-bottom: 5px;
+}
